@@ -2,7 +2,7 @@ Welcome to the EPP622-Final-Project wiki!
 
 I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG.
 
-`#!/bin/bash
+    `#!/bin/bash
 #SBATCH -J samplefastqc
 #SBATCH --nodes=1
 #SBATCH --cpus-per-task=3
@@ -14,6 +14,6 @@ I am starting out with a bunch of fastqc.gz files full of sequence data for thes
 module load fastqc
 
 gunzip Beever_JSpyder_*.fastq.gz
-fastqc --threads 3 Beever_JSpyder_*.fastq`
+    fastqc --threads 3 Beever_JSpyder_*.fastq`
 
 I started out by unzipping all of the fastq files and then ran fastqc to check the sequence quality for all of them. This took so long. I should've added more resources!!
