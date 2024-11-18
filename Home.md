@@ -1,6 +1,6 @@
 Welcome to the EPP622-Final-Project wiki!
 
-I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG.
+I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG. All of the raw sequence files are in /lustre/isaac/proj/UTK0204/evanberk
 
     #!/bin/bash
     #SBATCH -J samplefastqc
