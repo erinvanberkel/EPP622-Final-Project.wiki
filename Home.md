@@ -1,6 +1,7 @@
 Welcome to the EPP622-Final-Project wiki!
 
 I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG.
+
 `#!/bin/bash
 #SBATCH -J samplefastqc
 #SBATCH --nodes=1
