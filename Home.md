@@ -16,4 +16,4 @@ I am starting out with a bunch of fastqc.gz files full of sequence data for thes
     gunzip Beever_JSpyder_*.fastq.gz
     fastqc --threads 3 Beever_JSpyder_*.fastq
 
-I started out by unzipping all of the fastq files and then ran fastqc to check the sequence quality for all of them. This took so long. I should've added more resources!!
+I started out by unzipping all of the fastq files and then ran fastqc to check the sequence quality for all of them. This took so long. I should've added more resources!! Or maybe multiqc, but this is what I did.
