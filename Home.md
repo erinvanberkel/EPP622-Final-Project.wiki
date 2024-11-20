@@ -22,4 +22,7 @@ Now copying those files to the local computer for viewing.
 
     scp evanberk@login.isaac.utk.edu:/lustre/isaac/proj/UTK0204/evanberk/\*html .
 
+Made a directory for skewer and linked fastq files
+
+    ln -s /lustre/isaac/proj/UTK0204/evanberk/*.fastq .
 
