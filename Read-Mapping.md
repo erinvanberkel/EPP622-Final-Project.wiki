@@ -1,0 +1,28 @@
+BWA
+
+Download the bovine reference genome
+
+    wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/002/263/795/GCF_002263795.3_ARS-UCD2.0/GCF_002263795.3_ARS-UCD2.0_genomic.fna.gz
+
+Unzip and index the reference genome with bwa
+
+    #!/bin/bash
+    #SBATCH -J refgenome
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=1
+    #SBATCH --cpus-per-task=8
+    #SBATCH --mem=32G
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    SBATCH -t 02:55:00
+
+
+    module load bwa
+
+    gunzip GCF_002263795.3_ARS-UCD2.0_genomic.fna.gz
+
+    bwa index GCF_002263795.3_ARS-UCD2.0_genomic.fna
+
+
+
