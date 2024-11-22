@@ -26,3 +26,34 @@ Made a directory for skewer and linked fastq files
 
     ln -s /lustre/isaac/proj/UTK0204/evanberk/*.fastq .
 
+These reads were very clean and there were minimal Nextera sequencing adapters left on them. I used Skewer for trimming. Skewer isn't on ISAAC so I had to run it through a Singularity Container within my sbatch scripts. Here is an example of one of my scripts.
+
+
+`
+#!/bin/bash
+#SBATCH -J test
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 02:10:00
+
+
+function skewer() {
+singularity exec https://depot.galaxyproject.org/singularity/skewer%3A0.2.2--hc9558a2_3 skewer "${@}"
+}
+
+base="Beever_JSpyder_JS76_S16_L001"
+skewer \
+  -t 2 \
+    -l 95 \
+    -x CTGTCTCTTATACACATCT \
+    -y AGATGTGTATAAGAGACAG \
+    -m pe \
+    -Q 30 \
+    -o "${base}" \
+"${base}"_R1_001.fastq \
+"${base}"_R2_001.fastq
+`
