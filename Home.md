@@ -56,3 +56,6 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
     "${base}"_R1_001.fastq \
     "${base}"_R2_001.fastq
 Because I had to learn how to run singularity and change the settings of skewer for paired end reads, I ran all of my samples separately instead of a for loop. But I made it easy by defining a base variable so I would only have to change one thing for each sample.
+
+I then re-ran fastqc on all of the samples using the scripts from the beginning to determine if read quality improved.
+
