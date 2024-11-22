@@ -44,7 +44,7 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
     singularity exec https://depot.galaxyproject.org/singularity/skewer%3A0.2.2--hc9558a2_3 skewer "${@}"
     }
 
-    base="Beever_JSpyder_JS76_S16_L001"
+    base="<Beever_JSpyder_JS76_S16_L001>"
     skewer \
       -t 2 \
         -l 95 \
@@ -55,3 +55,4 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
         -o "${base}" \
     "${base}"_R1_001.fastq \
     "${base}"_R2_001.fastq
+Because I had to learn how to run singularity and change the settings of skewer for paired end reads, I ran all of my samples separately instead of a for loop. But I made it easy by defining a base variable so I would only have to change one thing for each sample.
