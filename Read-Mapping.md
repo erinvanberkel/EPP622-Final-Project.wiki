@@ -24,5 +24,10 @@ Unzip and index the reference genome with bwa
 
     bwa index GCF_002263795.3_ARS-UCD2.0_genomic.fna
 
+Now link the trimmed files from what I just ran on skewer to this new directory where I will run BWA.
+
+    ln -s ../2_skewer/Beever_JSpyder_*trimmed-pair*fastq .
+
+
 
 
