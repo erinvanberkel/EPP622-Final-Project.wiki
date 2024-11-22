@@ -1,6 +1,6 @@
 Welcome to the EPP622-Final-Project wiki!
 
-I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG. All of the raw sequence files are in /lustre/isaac/proj/UTK0204/evanberk
+I am starting out with a bunch of fastqc.gz files full of sequence data for these Herefords. I am running this all on ISAAC-NG. All of the raw sequence files are in /lustre/isaac/proj/UTK0204/evanberk, copied from /lustre/isaac/proj/UTK0204/SequencingData. All of the analyses were run in my named directory.
 
     #!/bin/bash
     #SBATCH -J samplefastqc
@@ -58,4 +58,10 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
 Because I had to learn how to run singularity and change the settings of skewer for paired end reads, I ran all of my samples separately instead of a for loop. But I made it easy by defining a base variable so I would only have to change one thing for each sample.
 
 I then re-ran fastqc on all of the samples using the scripts from the beginning to determine if read quality improved.
+
+Copied fastqc files to personal computer.
+
+    scp evanberk@login.isaac.utk.edu:/lustre/isaac/proj/UTK0204/evanberk/2_skewer/\*html .
+
+
 
