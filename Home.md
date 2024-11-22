@@ -30,7 +30,7 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
 
 
     #!/bin/bash
-    #SBATCH -J test
+    #SBATCH -J skewertrimming
     #SBATCH --nodes=1
     #SBATCH --ntasks=1
     #SBATCH --cpus-per-task=1
