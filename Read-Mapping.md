@@ -29,5 +29,28 @@ Now link the trimmed files from what I just ran on skewer to this new directory 
     ln -s ../2_skewer/Beever_JSpyder_*trimmed-pair*fastq .
 
 
+    #!/bin/bash
+    #SBATCH -J bwa_sugar
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=16
+    #SBATCH --mem 32gb
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:55:00
+
+
+    module load bwa
+    module load samtools/1.16.1-gcc
+
+    bwa mem -t 3 \
+    GCF_002263795.3_ARS-UCD2.0_genomic.fna \
+    Beever_JSpyder_Sugar_Beever240927_S1_L001_R1_001.fastq \
+    Beever_JSpyder_Sugar_Beever240927_S1_L001_R2_001.fastq \
+    | samtools sort -@ 3 -m 4G \
+    -o Beever_JSpyder_Sugar_Beever240927_S1_L001_sorted.bam
+
+
+
 
 
