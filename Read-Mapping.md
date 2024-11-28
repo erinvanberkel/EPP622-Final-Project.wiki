@@ -47,7 +47,7 @@ BWA read mapping to the bovine reference genome. I did one at a time since the l
 
     bwa mem -t 3 \
     GCF_002263795.3_ARS-UCD2.0_genomic.fna \
-   < Beever_JSpyder_Sugar_Beever240927_S1_L001_R1_001.fastq> \
+    <Beever_JSpyder_Sugar_Beever240927_S1_L001_R1_001.fastq> \
     <Beever_JSpyder_Sugar_Beever240927_S1_L001_R2_001.fastq> \
     | samtools sort -@ 3 -m 4G \
     -o <Beever_JSpyder_Sugar_Beever240927_S1_L001>_sorted.bam
