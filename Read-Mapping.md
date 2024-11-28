@@ -26,8 +26,10 @@ Unzip and index the reference genome with bwa
 
 Now link the trimmed files from what I just ran on skewer to this new directory where I will run BWA.
 
-    ln -s ../2_skewer/Beever_JSpyder_*trimmed-pair*fastq .
+    ln -s ../2_skewer/<Beever_JSpyder_*trimmed-pair*fastq> .
 
+BWA read mapping to the bovine reference genome. I did one at a time since the loops were giving me trouble. But it still gives me plenty of information because I feel like about half of these are not mutations and are just a result of poor breeding records.
+(Takes about 45 mintues)
 
     #!/bin/bash
     #SBATCH -J bwa_sugar
@@ -35,8 +37,8 @@ Now link the trimmed files from what I just ran on skewer to this new directory 
     #SBATCH --cpus-per-task=16
     #SBATCH --mem 32gb
     #SBATCH -A ISAAC-UTK0204
-    #SBATCH -p short
-    #SBATCH -q short
+    #SBATCH -p campus
+    #SBATCH -q campus
     #SBATCH -t 02:55:00
 
 
@@ -45,11 +47,12 @@ Now link the trimmed files from what I just ran on skewer to this new directory 
 
     bwa mem -t 3 \
     GCF_002263795.3_ARS-UCD2.0_genomic.fna \
-    Beever_JSpyder_Sugar_Beever240927_S1_L001_R1_001.fastq \
-    Beever_JSpyder_Sugar_Beever240927_S1_L001_R2_001.fastq \
+   < Beever_JSpyder_Sugar_Beever240927_S1_L001_R1_001.fastq> \
+    <Beever_JSpyder_Sugar_Beever240927_S1_L001_R2_001.fastq> \
     | samtools sort -@ 3 -m 4G \
-    -o Beever_JSpyder_Sugar_Beever240927_S1_L001_sorted.bam
+    -o <Beever_JSpyder_Sugar_Beever240927_S1_L001>_sorted.bam
 
+Running samtools flagstat on the bam files to see how successful mapping was.
 
 
 
