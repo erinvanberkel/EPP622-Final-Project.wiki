@@ -86,8 +86,24 @@ Using GATK haplotype Caller. I only used the first chromosome of the reference g
         --java-options "-Xmx4G" \
         HaplotypeCaller \
         -R GCF_002263795.3_ARS-UCD2.0_genomic.fna  \
-        -I Beever_JSpyder_FHVH_S17_L001_sorted.RG.bam \
-        -O Beever_JSpyder_FHVH_S17_L001_NC_037328.1.vcf \
-        -bamout Beever_JSpyder_FHVH_S17_L001_NC_037328.1.RG.realigned.bam \
+        -I <Beever_JSpyder_FHVH_S17_L001>_sorted.RG.bam \
+        -O <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1.vcf \
+        -bamout <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1.RG.realigned.bam \
         -L NC_037328.1
+
+To make sure that GATK ran correctly, I ran bcftools stats on all of the vcf files. The number of mismatches seems small because I only ran one lane of each sample, so the read depth is artificially small.
+
+    #!/bin/bash
+    #SBATCH -J test
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=1
+    #SBATCH --cpus-per-task=1
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:10:00
+
+    module load bcftools/1.16-gcc
+    bcftools stats Beever_JSpyder_FHVH_S17_L001_NC_037328.1.vcf  > Beever_JSpyder_FH$
+
 
