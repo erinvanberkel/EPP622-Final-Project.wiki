@@ -68,3 +68,26 @@ Next I had to make a samtools index and a sequence dictionary
 
     gatk CreateSequenceDictionary \
             -R /lustre/isaac/proj/UTK0204/evanberk/4_gatk/GCF_002263795.3_ARS-UCD2.0$
+
+Using GATK haplotype Caller. I only used the first chromosome of the reference genome because all of the known mutations are in the same location.
+
+    #!/bin/bash
+    #SBATCH -J FHVH_vcf
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=4
+    #SBATCH --mem 16GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p campus
+    #SBATCH -q campus
+    #SBATCH -t 09:55:00
+
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+    gatk \
+        --java-options "-Xmx4G" \
+        HaplotypeCaller \
+        -R GCF_002263795.3_ARS-UCD2.0_genomic.fna  \
+        -I Beever_JSpyder_FHVH_S17_L001_sorted.RG.bam \
+        -O Beever_JSpyder_FHVH_S17_L001_NC_037328.1.vcf \
+        -bamout Beever_JSpyder_FHVH_S17_L001_NC_037328.1.RG.realigned.bam \
+        -L NC_037328.1
+
