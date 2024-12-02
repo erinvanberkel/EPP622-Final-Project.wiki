@@ -23,12 +23,12 @@ Before running GATK, I had to add read groups to the samples separately.
 
     gatk \
     AddOrReplaceReadGroups \
-        --INPUT Beever_JSpyder_FHVH_S17_L001_sorted.bam \
-        --OUTPUT Beever_JSpyder_FHVH_S17_L001_sorted.RG.bam \
-        --RGSM Beever_JSpyder_FHVH_S17_L001 \
-        --RGLB Beever_JSpyder_FHVH_S17_L001 \
+        --INPUT <Beever_JSpyder_FHVH_S17_L001>_sorted.bam \
+        --OUTPUT <Beever_JSpyder_FHVH_S17_L001>_sorted.RG.bam \
+        --RGSM <Beever_JSpyder_FHVH_S17_L001> \
+        --RGLB <Beever_JSpyder_FHVH_S17_L001> \
         --RGPL ILLUMINA \
-        --RGPU Beever_JSpyder_FHVH_S17_L001
+        --RGPU <Beever_JSpyder_FHVH_S17_L001>
 
 Then I had to make a samtools index with those new read groups
 
@@ -44,4 +44,27 @@ Then I had to make a samtools index with those new read groups
     #SBATCH -t 02:10:00
 
     module load samtools/1.16.1-gcc
-    samtools index Beever_JSpyder_FHVH_S17_L001_sorted.RG.bam
+    samtools index <Beever_JSpyder_FHVH_S17_L001>_sorted.RG.bam
+
+Next I had to make a samtools index and a sequence dictionary
+    
+    #!/bin/bash
+    #SBATCH -J seqdict
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=1
+    #SBATCH --cpus-per-task=1
+    #SBATCH --mem 4GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:10:00
+
+
+    module load samtools/1.16.1-gcc
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+
+
+    samtools faidx /lustre/isaac/proj/UTK0204/evanberk/4_gatk/GCF_002263795.3_ARS-UC$
+
+    gatk CreateSequenceDictionary \
+            -R /lustre/isaac/proj/UTK0204/evanberk/4_gatk/GCF_002263795.3_ARS-UCD2.0$
