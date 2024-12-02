@@ -104,6 +104,7 @@ To make sure that GATK ran correctly, I ran bcftools stats on all of the vcf fil
     #SBATCH -t 02:10:00
 
     module load bcftools/1.16-gcc
-    bcftools stats Beever_JSpyder_FHVH_S17_L001_NC_037328.1.vcf  > Beever_JSpyder_FH$
+    bcftools stats <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1.vcf  > <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1_vcf_stats.txt
+
 
 
