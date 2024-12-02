@@ -55,6 +55,7 @@ These reads were very clean and there were minimal Nextera sequencing adapters l
         -o "${base}" \
     "${base}"_R1_001.fastq \
     "${base}"_R2_001.fastq
+
 Because I had to learn how to run singularity and change the settings of skewer for paired end reads, I ran all of my samples separately instead of a for loop. But I made it easy by defining a base variable so I would only have to change one thing for each sample.
 
 I then re-ran fastqc on all of the samples using the scripts from the beginning to determine if read quality improved.
@@ -62,6 +63,8 @@ I then re-ran fastqc on all of the samples using the scripts from the beginning 
 Copied fastqc files to personal computer.
 
     scp evanberk@login.isaac.utk.edu:/lustre/isaac/proj/UTK0204/evanberk/2_skewer/\*html .
+
+All of these looked pretty good and the adapters were completely gone, so I left these settings for trimming. I might go back and change my trimming settings once I do variant calling, depending on how many variants I get.
 
 
 
