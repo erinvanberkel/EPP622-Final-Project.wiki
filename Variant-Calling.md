@@ -94,7 +94,7 @@ Using GATK haplotype Caller. I only used the first chromosome of the reference g
 To make sure that GATK ran correctly, I ran bcftools stats on all of the vcf files. The number of mismatches seems small because I only ran one lane of each sample, so the read depth is artificially small.
 
     #!/bin/bash
-    #SBATCH -J test
+    #SBATCH -FHVH_vcfstats
     #SBATCH --nodes=1
     #SBATCH --ntasks=1
     #SBATCH --cpus-per-task=1
