@@ -31,4 +31,17 @@ Before running GATK, I had to add read groups to the samples separately.
         --RGPU Beever_JSpyder_FHVH_S17_L001
 
 Then I had to make a samtools index with those new read groups
-    
+
+    #!/bin/bash
+    #SBATCH -J FHVH_samtools
+    #SBATCH --nodes=1
+    #SBATCH --ntasks=1
+    #SBATCH --cpus-per-task=1
+    #Sbatch --mem 4GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:10:00
+
+    module load samtools/1.16.1-gcc
+    samtools index Beever_JSpyder_FHVH_S17_L001_sorted.RG.bam
