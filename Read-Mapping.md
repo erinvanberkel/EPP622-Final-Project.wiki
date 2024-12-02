@@ -29,7 +29,7 @@ Now link the trimmed files from what I just ran on skewer to this new directory 
     ln -s ../2_skewer/<Beever_JSpyder_*trimmed-pair*fastq> .
 
 BWA read mapping to the bovine reference genome. I did one at a time since the loops were giving me trouble. But it still gives me plenty of information because I feel like about half of these are not mutations and are just a result of poor breeding records.
-(Takes about 45 mintues)
+Some of these took less than an hour and others took a whole day, depending on how much data was stored from each lane.
 
     #!/bin/bash
     #SBATCH -J bwa_sugar
@@ -54,6 +54,20 @@ BWA read mapping to the bovine reference genome. I did one at a time since the l
 
 Running samtools flagstat on the bam files to see how successful mapping was.
 
+#!/bin/bash
+#SBATCH -J bwa_loop
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=1
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p short
+#SBATCH -q short
+#SBATCH -t 02:55:00
 
+
+
+module load samtools/1.16.1-gcc
+samtools flagstat Beever_JSpyder_J11_S12_L001_sorted.bam   >Beever_JSpyder_J11_S12_L001_sorted.bam.stats
+
+I just ran this to make sure that reads were mapped and that I didn't actually link any empty files. The numbers of reads mapped were fairly high for each sample and I could trust that the mapping worked well.
 
 
