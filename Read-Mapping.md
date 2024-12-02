@@ -54,19 +54,19 @@ Some of these took less than an hour and others took a whole day, depending on h
 
 Running samtools flagstat on the bam files to see how successful mapping was.
 
-#!/bin/bash
-#SBATCH -J bwa_loop
-#SBATCH --nodes=1
-#SBATCH --cpus-per-task=1
-#SBATCH -A ISAAC-UTK0204
-#SBATCH -p short
-#SBATCH -q short
-#SBATCH -t 02:55:00
+    #!/bin/bash
+    #SBATCH -J bwa_loop
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=1
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p short
+    #SBATCH -q short
+    #SBATCH -t 02:55:00
 
 
-
-module load samtools/1.16.1-gcc
-samtools flagstat Beever_JSpyder_J11_S12_L001_sorted.bam   >Beever_JSpyder_J11_S12_L001_sorted.bam.stats
+    module load samtools/1.16.1-gcc
+    samtools flagstat <Beever_JSpyder_J11_S12_L001>_sorted.bam   
+    > <Beever_JSpyder_J11_S12_L001>_sorted.bam.stats
 
 I just ran this to make sure that reads were mapped and that I didn't actually link any empty files. The numbers of reads mapped were fairly high for each sample and I could trust that the mapping worked well.
 
