@@ -107,4 +107,6 @@ To make sure that GATK ran correctly, I ran bcftools stats on all of the vcf fil
     bcftools stats <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1.vcf  > <Beever_JSpyder_FHVH_S17_L001>_NC_037328.1_vcf_stats.txt
 
 
+To visualize a couple variants and compare them to what you see in IGV:
 
+    grep -v '^##' Beever_JSpyder_J11_S12_L001_NC_037328.1.vcf | head -n 3
