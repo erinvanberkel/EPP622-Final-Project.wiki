@@ -110,3 +110,22 @@ To make sure that GATK ran correctly, I ran bcftools stats on all of the vcf fil
 To visualize a couple variants and compare them to what you see in IGV:
 
     grep -v '^##' Beever_JSpyder_J11_S12_L001_NC_037328.1.vcf | head -n 3
+
+Mark duplicates
+
+    #!/bin/bash
+    #SBATCH -J A1_RG
+    #SBATCH --nodes=1
+    #SBATCH --cpus-per-task=4
+    #SBATCH --mem 8GB
+    #SBATCH -A ISAAC-UTK0204
+    #SBATCH -p campus
+    #SBATCH -q campus
+    #SBATCH -t 09:55:00
+
+    module load gatk/4.2.2.0 Python/3.9.10-gcc
+    gatk MarkDuplicates \
+    --INPUT A1_L001_filt.bam_sorted.RG.bam \
+    --METRICS_FILE A1_L001_MarkDuplicates-metrics.txt \
+    --OUTPUT A1_L001_markdups.bam \
+    --OPTICAL_DUPLICATE_PIXEL_DISTANCE 2500
