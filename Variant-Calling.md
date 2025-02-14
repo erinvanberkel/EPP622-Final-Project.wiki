@@ -129,3 +129,47 @@ Mark duplicates
     --METRICS_FILE A1_L001_MarkDuplicates-metrics.txt \
     --OUTPUT A1_L001_markdups.bam \
     --OPTICAL_DUPLICATE_PIXEL_DISTANCE 2500
+
+
+```
+#!/bin/bash
+#SBATCH -J bwa_array
+#SBATCH --nodes=1
+#SBATCH --cpus-per-task=32
+#SBATCH --mem 64gb
+#SBATCH -A ISAAC-UTK0204
+#SBATCH -p campus
+#SBATCH -q campus
+#SBATCH -t 24:00:00
+#SBATCH --array=0-6
+
+module load bwa
+module load samtools/1.16.1-gcc
+
+
+
+# get sample names as array from file
+readarray -t sample_names < sample_names.txt
+
+# get the sample name we want to work with given the slurm array task id value that is launched
+sample_name="${sample_names[${SLURM_ARRAY_TASK_ID:-0}]}"
+
+echo "${sample_name}"
+
+# construct paths to fastq files for the sample name we're working with
+fastq1="${sample_name}_L002_t_1P.fastq.gz"
+fastq2="${sample_name}_L002_t_2P.fastq.gz"
+
+# check that the fastq files exist
+ls "${fastq1}"
+ls "${fastq2}"
+
+
+# run bwa-mem for each pair of reads
+bwa mem -t 3 \
+        GCF_002263795.3_ARS-UCD2.0_genomic.fna  \
+        "${fastq1}" \
+        "${fastq2}"  \
+        | samtools sort -@ 3 -m 4G \
+        -o  "${sample_name}_sorted.bam"
+```
